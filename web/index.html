@@ -1,0 +1,30 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiliate Profit Lab</title><meta name="description" content="Tính lãi ròng affiliate, lãi/giờ, báo cáo sáng 4 câu">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#10b981">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Affiliate Lab"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:640px;margin:auto;padding:20px}h1{font-size:26px}label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:12px;background:#10b981;color:#111;font-size:17px;font-weight:700}
+pre{white-space:pre-wrap;background:#1e293b;padding:16px;border-radius:12px;min-height:60px}.hint{color:#94a3b8}</style></head><body><main>
+<h1>Affiliate Profit Lab</h1><p class="hint">Tính lãi ròng affiliate, lãi/giờ, báo cáo sáng 4 câu. Chạy offline sau lần mở đầu. Android: Chrome → Cài đặt ứng dụng. iOS: Safari → Chia sẻ → Thêm vào Màn hình chính.</p>
+
+<label>Kênh</label><input id=ch value="shopee">
+<label>Doanh thu đã đối soát (đ) — để trống nếu chưa lấy được</label><input id=rev type=number value=300000>
+<label>Chưa đối soát (đ)</label><input id=pen type=number value=90000>
+<label>Chi phí (đ)</label><input id=cost type=number value=50000>
+<label>Giờ công</label><input id=hours type=number value=2 step=any>
+<label>Click / Đơn</label><input id=clicks type=number placeholder="Click"><input id=orders type=number placeholder="Đơn" style="margin-top:8px">
+<button onclick=calc()>Tính lãi + báo cáo sáng</button><pre id=out></pre>
+<script>
+let num=id=>id.value===''?null:+id.value, fmt=v=>v===null?'chưa lấy được':v.toLocaleString('vi-VN')+'đ';
+function calc(){let rev=num(revEl),pen=num(penEl),cost=num(costEl),h=num(hoursEl),cl=num(clicksEl),od=num(ordersEl);
+let net=(rev===null||cost===null)?null:rev-cost;
+let per=(net===null||!h)?null:net/h;
+let conv=(!cl||od===null)?null:(od/cl*100).toFixed(2)+'%';
+out.textContent=`1. Lãi ròng đã đối soát: ${fmt(net)}; chưa đối soát: ${fmt(pen)}.\n2. Lãi/giờ kênh ${ch.value}: ${per===null?'chưa đủ số':fmt(Math.round(per))+'/giờ'}; chuyển đổi: ${conv||'chưa lấy được'}.\n3. Rủi ro/thiếu số: ${rev===null?'kênh chưa có số doanh thu':'không có'}.\n4. Việc hôm nay: chỉ nhân rộng kênh có tiền thật.`}
+const revEl=rev,penEl=pen,costEl=cost,hoursEl=hours,clicksEl=clicks,ordersEl=orders;calc();
+</script>
+</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>

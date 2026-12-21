@@ -1,0 +1,25 @@
+{
+  "name": "Affiliate Profit Lab",
+  "short_name": "Affiliate Lab",
+  "description": "Tính lãi ròng affiliate, lãi/giờ, báo cáo sáng 4 câu",
+  "lang": "vi",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
